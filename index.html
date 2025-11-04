@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reshmaa Wijeyanandan — Web Developer</title>
+  <meta name="description" content="Reshmaa Wijeyanandan — Software Engineer & Web Developer | React, JS, Python" />
+  <style>
+    :root{
+      --bg:#0b0e12;
+      --panel:#0f1418;
+      --muted:#9aa4b2;
+      --accent:#ff2d95; /* pink accent */
+      --glass: rgba(255,255,255,0.03);
+      --card-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 30px rgba(255,45,149,0.04);
+      --mono: 'SFMono-Regular',ui-monospace,monospace;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,45,149,0.04), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(80,40,200,0.02), transparent),
+                  var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:28px 20px;
+    }
+
+    .wrap{max-width:1200px;margin:0 auto}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom: 60px}
+    nav .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff8cc9);display:flex;align-items:center;justify-content:center;font-weight:800;color:#0b0e12}
+    nav ul{list-style:none;display:flex;gap:14px;margin:0;padding:0}
+    nav button.tab-btn{background:transparent;border:none;color:var(--muted);padding:10px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+    nav button.tab-btn.active{color:#fff;background:linear-gradient(90deg,var(--accent),#ff7bbf);box-shadow:0 6px 26px rgba(255,45,149,0.12)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:22px}
+    @media(max-width:980px){.hero{grid-template-columns:1fr}nav{flex-direction:column;align-items:flex-start} }
+
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.008));padding:36px;border-radius:16px;box-shadow:var(--card-shadow);border:1px solid rgba(255,255,255,0.02)}
+    .hero h1{font-size:34px;margin:0 0 6px 0;line-height:1.05}
+    .hero h1 .accent{color:var(--accent)}
+    .hero p{color:var(--muted);margin:12px 0 0 0}
+    .hero .actions{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);font-weight:800;text-decoration:none}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ff7bbf);color:#0b0e12;border:none;box-shadow:0 10px 36px rgba(255,45,149,0.12)}
+
+    /* circular image */
+    .hex-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+
+    .hex {
+    width: 320px;
+    height: 320px; /* make equal width & height for perfect circle */
+    position: relative;
+    display: block;
+    }
+
+    .hex img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%; /* makes it circular */
+    display: block;
+    clip-path: none; /* remove hex shape */
+    box-shadow: 0 0 25px rgba(255, 45, 149, 0.25); /* soft pink glow */
+    }
+
+    .hex .glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(255, 45, 149, 0.3) inset, 0 0 20px rgba(255, 45, 149, 0.15);
+    pointer-events: none;
+    }
+
+    /* content panels (tab switching) */
+    .panels{margin-top:22px;display:grid;grid-template-columns:1fr;gap:18px}
+    .panel{display:none;background:linear-gradient(180deg, rgba(255,255,255,0.014), rgba(255,255,255,0.006));padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.02);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+    .panel.active{display:block}
+
+    .section-title{display:flex;align-items:center;justify-content:space-between}
+    .section-title h3{margin:0}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .skill{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,0.02);color:var(--muted);font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,0.02)}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(max-width:720px){.projects-grid{grid-template-columns:1fr}}
+    .project{padding:12px;border-radius:10px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+    .project h4{margin:0 0 6px 0}
+    .muted{color:var(--muted)}
+
+    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* small responsive tweaks */
+    @media(max-width:520px){.hex{width:220px;height:250px} .hero h1{font-size:26px}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+      </div>
+
+      <ul role="tablist">
+        <li><button class="tab-btn active" data-tab="home">Home</button></li>
+        <li><button class="tab-btn" data-tab="skills">Skills</button></li>
+        <li><button class="tab-btn" data-tab="projects">Projects</button></li>
+        <li><button class="tab-btn" data-tab="contact">Contact</button></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Hi, I'm <span class="accent">Reshmaa Wijeyanandan</span></h1>
+        <p class="muted">Passionate software engineering graduate with hands-on experience in front-end development, UI/UX, and full-stack academic projects. I build responsive web and mobile apps using React, React Native and modern JavaScript.</p>
+
+        <div class="actions">
+          <a class="btn primary" href="mailto:reshmaawijeyanandan@gmail.com">Email Me</a>
+        </div>
+
+        <div style="margin-top:22px;color:var(--muted);font-size:14px">
+          <strong>Experience</strong>
+          <div class="muted" style="margin-top:6px">UI/UX & Software Engineering Intern — Creo360 (Pvt) Ltd (2023–2024)</div>
+        </div>
+      </div>
+
+      <div class="hex-wrap">
+        <div class="hex">
+          <img src="Profile.jpeg" alt="Reshmaa profile photo" />
+          <div class="glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB PANELS -->
+    <div class="panels">
+      <div id="home" class="panel active">
+        <div class="section-title"><h3>Overview</h3></div>
+        <p class="muted">Software engineering graduate (BEng Hons) with industrial experience and a focus on front-end technologies, mobile apps and ML-powered academic projects. Interested in software engineering and web developer roles.</p>
+      </div>
+      <div id="skills" class="panel">
+        <div class="section-title"><h3>Skills</h3></div>
+        <div class="skills">
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript</div>
+          <div class="skill">ReactJS</div>
+          <div class="skill">React Native</div>
+          <div class="skill">Angular</div>
+          <div class="skill">Python</div>
+          <div class="skill">Java</div>
+          <div class="skill">SQL</div>
+          <div class="skill">MongoDB</div>
+          <div class="skill">Figma (UI/UX)</div>
+        </div>
+      </div>
+
+      <div id="projects" class="panel">
+        <div class="section-title"><h3>Projects</h3></div>
+        <div class="projects-grid">
+          <div class="project">
+            <h4>EmotiGluco Mobile Application</h4>
+            <div class="muted">React Native, Python (ML & NLP), MongoDB — Integrated emotion detection with diabetes management.</div>
+          </div>
+
+          <div class="project">
+            <h4>Autonomous Taxi Robot Control</h4>
+            <div class="muted">Python — Q-learning and Neural Network based simulation.</div>
+          </div>
+
+          <div class="project">
+            <h4>AUnite Web Application</h4>
+            <div class="muted">HTML/CSS/JS, Flask — Web application with image-processing components using CNN.</div>
+          </div>
+
+          <div class="project">
+            <h4>Skin Consultation Centre System</h4>
+            <div class="muted">Java — OOP-based desktop/console application.</div>
+          </div>
+
+          <div class="project">
+            <h4>Cruise Ship Boarding System</h4>
+            <div class="muted">Java — Passenger management simulation.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="contact" class="panel">
+        <div class="section-title"><h3>Contact</h3></div>
+        <p class="muted">I'm open to software engineering and web developer roles. Based in Dehiwala, Sri Lanka.</p>
+        <div style="margin-top:12px" class="muted">
+          <div><strong>Email:</strong> <a href="mailto:reshmaawijeyanandan@gmail.com" style="color:var(--accent);text-decoration:none">reshmaawijeyanandan@gmail.com</a></div>
+          <div style="margin-top:6px"><strong>Phone:</strong> <a href="tel:+94741159921" style="color:var(--accent);text-decoration:none">+94 74 115 9921</a></div>
+          <div style="margin-top:6px"><strong>GitHub:</strong> <a href="https://github.com/Reshmaa-Wijeyanandan" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">github.com/Reshmaa-Wijeyanandan</a></div>
+          <div style="margin-top:6px"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/reshmaa-wijeyanandan-b36213221" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">linkedin.com/in/reshmaa-wijeyanandan-b36213221</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Tab switching logic
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+
+    function activateTab(tabName){
+      tabs.forEach(t=> t.classList.toggle('active', t.dataset.tab===tabName));
+      panels.forEach(p=> p.classList.toggle('active', p.id===tabName));
+    }
+
+    tabs.forEach(t=>{
+      t.addEventListener('click', ()=> activateTab(t.dataset.tab));
+    });
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Accessibility: allow left/right arrow to move tabs
+    document.addEventListener('keydown', e => {
+      const activeIndex = Array.from(tabs).findIndex(t=>t.classList.contains('active'));
+      if(e.key === 'ArrowRight'){
+        const next = (activeIndex+1) % tabs.length; tabs[next].click();
+      } else if(e.key === 'ArrowLeft'){
+        const prev = (activeIndex-1 + tabs.length) % tabs.length; tabs[prev].click();
+      }
+    });
+  </script>
+</body>
+</html>
